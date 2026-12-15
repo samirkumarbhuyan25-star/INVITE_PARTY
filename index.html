@@ -590,13 +590,13 @@
                   <div class="venue-section-label">Beach Videos</div>
                   <div class="video-grid">
                     <div class="video-box">
-                      <video class="venue-video" src="Video.mp4" poster="Beach_Photo.jpeg" controls playsinline preload="metadata"></video>
+                      <video class="venue-video" src="Video.mp4" poster="Beach.jpeg" controls playsinline preload="metadata"></video>
                     </div>
                     <div class="video-box">
-                      <video class="venue-video" src="Like_It.mp4" poster="Beach_Site.jpeg" controls playsinline preload="metadata"></video>
+                      <video class="venue-video" src="Like_It.mp4" poster="Area.jpeg" controls playsinline preload="metadata"></video>
                     </div>
                     <div class="video-box">
-                      <video class="venue-video" src="Naturesbeauty.mp4" poster="Seasore.jpeg" controls playsinline preload="metadata"></video>
+                      <video class="venue-video" src="Nature_Beauty.mp4" poster="Nature.jpeg" controls playsinline preload="metadata"></video>
                     </div>
                   </div>
                 </div>
@@ -604,23 +604,23 @@
                 <div class="venue-section-card">
                   <div class="venue-section-label">Beach Photos (Tap to Zoom)</div>
                   <div class="photo-gallery-grid">
-                    <button class="gallery-thumb" type="button" data-full-src="Beach_Photo.jpeg" aria-label="Beach Photo">
-                      <img src="Beach_Photo.jpeg" alt="Beach Photo" />
+                    <button class="gallery-thumb" type="button" data-full-src="Beach.jpeg" aria-label="Beach Photo">
+                      <img src="Beach.jpeg" alt="Beach Photo" />
                     </button>
-                    <button class="gallery-thumb" type="button" data-full-src="Beach_Site.jpeg" aria-label="Beach Site">
-                      <img src="Beach_Site.jpeg" alt="Beach Site" />
+                    <button class="gallery-thumb" type="button" data-full-src="Area.jpeg" aria-label="Area View">
+                      <img src="Area.jpeg" alt="Area View" />
                     </button>
-                    <button class="gallery-thumb" type="button" data-full-src="Seasore.jpeg" aria-label="Seashore">
-                      <img src="Seasore.jpeg" alt="Seashore" />
+                    <button class="gallery-thumb" type="button" data-full-src="Nature.jpeg" aria-label="Nature View">
+                      <img src="Nature.jpeg" alt="Nature View" />
                     </button>
-                    <button class="gallery-thumb" type="button" data-full-src="Sore.jpeg" aria-label="Shore">
-                      <img src="Sore.jpeg" alt="Shore" />
+                    <button class="gallery-thumb" type="button" data-full-src="Ship.jpeg" aria-label="Ship View">
+                      <img src="Ship.jpeg" alt="Ship View" />
                     </button>
-                    <button class="gallery-thumb" type="button" data-full-src="The_Boat.jpeg" aria-label="The Boat">
-                      <img src="The_Boat.jpeg" alt="The Boat" />
+                    <button class="gallery-thumb" type="button" data-full-src="Vibe.jpeg" aria-label="Beach Vibe">
+                      <img src="Vibe.jpeg" alt="Beach Vibe" />
                     </button>
-                    <button class="gallery-thumb" type="button" data-full-src="The_Landmark.jpeg" aria-label="The Landmark">
-                      <img src="The_Landmark.jpeg" alt="The Landmark" />
+                    <button class="gallery-thumb" type="button" data-full-src="M.jpeg" aria-label="Coastal View">
+                      <img src="M.jpeg" alt="Coastal View" />
                     </button>
                   </div>
                 </div>
@@ -693,4 +693,5 @@
         e.stopPropagation();
         const src = thumb.getAttribute("data-full-src");
         if (!src) return;
-        lightboxImg.src = src
+        lightboxImg.src = src;
+        photoLightbox.classList.add("open");
