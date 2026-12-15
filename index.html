@@ -312,27 +312,6 @@
       text-align: center;
     }
 
-    .video-grid {
-      display: grid;
-      gap: 8px;
-    }
-
-    .video-box {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 9px;
-      overflow: hidden;
-      background: #1b1324;
-      border: 1px solid rgba(198, 156, 73, 0.45);
-    }
-
-    .video-box video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
     .photo-gallery-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -582,33 +561,21 @@
               <div class="venue-page-header">
                 <div class="invite-kicker">View Venue Site</div>
                 <h2 class="venue-page-title">Dagara Sea Beach</h2>
-                <div class="venue-page-sub">Beach videos &amp; photo gallery</div>
+                <div class="venue-page-sub">Beach photo gallery</div>
               </div>
 
               <div class="venue-media-stack">
                 <div class="venue-section-card">
-                  <div class="venue-section-label">Beach Videos</div>
-                  <div class="video-grid">
-                    <div class="video-box">
-                      <video class="venue-video" src="Video.mp4" poster="Beach.jpeg" controls playsinline preload="metadata"></video>
-                    </div>
-                    <div class="video-box">
-                      <video class="venue-video" src="Like_It.mp4" poster="Area.jpeg" controls playsinline preload="metadata"></video>
-                    </div>
-                    <div class="video-box">
-                      <video class="venue-video" src="Nature_Beauty.mp4" poster="Nature.jpeg" controls playsinline preload="metadata"></video>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="venue-section-card">
                   <div class="venue-section-label">Beach Photos (Tap to Zoom)</div>
                   <div class="photo-gallery-grid">
+                    <button class="gallery-thumb" type="button" data-full-src="Area.jpeg" aria-label="Area View">
+                      <img src="Area.jpeg" alt="Area View" />
+                    </button>
                     <button class="gallery-thumb" type="button" data-full-src="Beach.jpeg" aria-label="Beach Photo">
                       <img src="Beach.jpeg" alt="Beach Photo" />
                     </button>
-                    <button class="gallery-thumb" type="button" data-full-src="Area.jpeg" aria-label="Area View">
-                      <img src="Area.jpeg" alt="Area View" />
+                    <button class="gallery-thumb" type="button" data-full-src="M.jpeg" aria-label="Coastal View">
+                      <img src="M.jpeg" alt="Coastal View" />
                     </button>
                     <button class="gallery-thumb" type="button" data-full-src="Nature.jpeg" aria-label="Nature View">
                       <img src="Nature.jpeg" alt="Nature View" />
@@ -618,9 +585,6 @@
                     </button>
                     <button class="gallery-thumb" type="button" data-full-src="Vibe.jpeg" aria-label="Beach Vibe">
                       <img src="Vibe.jpeg" alt="Beach Vibe" />
-                    </button>
-                    <button class="gallery-thumb" type="button" data-full-src="M.jpeg" aria-label="Coastal View">
-                      <img src="M.jpeg" alt="Coastal View" />
                     </button>
                   </div>
                 </div>
@@ -654,23 +618,15 @@
     const venuePageState = document.getElementById("venuePageState");
     const rsvpBtn = document.getElementById("rsvpBtn");
     const toast = document.getElementById("toast");
-    const venueVideos = document.querySelectorAll(".venue-video");
     const photoLightbox = document.getElementById("photoLightbox");
     const lightboxImg = document.getElementById("lightboxImg");
     const closeLightboxBtn = document.getElementById("closeLightboxBtn");
-
-    function pauseAllVideos() {
-      venueVideos.forEach((vid) => vid.pause());
-    }
 
     function syncStates() {
       const isOpen = cardOpenState.checked;
       const showVenue = venuePageState.checked;
       card.classList.toggle("is-open", isOpen);
       card.classList.toggle("show-venue", showVenue);
-      if (!isOpen || !showVenue) {
-        pauseAllVideos();
-      }
     }
 
     cardOpenState.addEventListener("change", () => {
@@ -695,3 +651,22 @@
         if (!src) return;
         lightboxImg.src = src;
         photoLightbox.classList.add("open");
+        photoLightbox.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    closeLightboxBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      photoLightbox.classList.remove("open");
+      photoLightbox.setAttribute("aria-hidden", "true");
+    });
+
+    photoLightbox.addEventListener("click", (e) => {
+      if (e.target === photoLightbox) {
+        photoLightbox.classList.remove("open");
+        photoLightbox.setAttribute("aria-hidden", "true");
+      }
+    });
+  </script>
+</body>
+</html>
